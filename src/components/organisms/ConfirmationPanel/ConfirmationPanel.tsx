@@ -4,7 +4,7 @@ import { Card } from '../../atoms/Card';
 import { Button } from '../../atoms/Button';
 import { Paragraph, Text } from '../../atoms/Typography';
 
-export interface ConfirmationPanelProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> {
+export interface ConfirmationPanelProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children' | 'role'> {
   /** Drives the band colour and the ARIA role. */
   status?: 'saved' | 'failed';
   /** Rendered verbatim. Empty falls back to a nameless line. */
@@ -76,11 +76,11 @@ export const ConfirmationPanel: React.FC<ConfirmationPanelProps> = ({
 
   return (
     <Card
+      {...props}
       variant="elevated"
       padding="sm"
       role={failed ? 'alert' : 'status'}
       style={{ maxWidth: '520px', display: 'flex', flexDirection: 'column', ...style }}
-      {...props}
     >
       <div
         style={{

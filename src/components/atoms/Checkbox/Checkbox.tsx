@@ -1,7 +1,8 @@
 import { theme, spacing, accessibility, fontFamilies, fontWeights, transitions } from '../../../tokens';
 import React, { useId } from 'react';
 
-export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {
+export interface CheckboxProps
+  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'size' | 'role' | 'aria-checked'> {
   label?: string;
   size?: 'sm' | 'md' | 'lg';
 }
@@ -49,8 +50,11 @@ export const Checkbox: React.FC<CheckboxProps> = ({
       }}
     >
       <input
+        {...props}
         id={checkboxId}
         type="checkbox"
+        role="checkbox"
+        aria-checked={undefined}
         disabled={disabled}
         className={['pk-checkbox', className].filter(Boolean).join(' ')}
         style={{
@@ -68,7 +72,6 @@ export const Checkbox: React.FC<CheckboxProps> = ({
           // ring (base.css) on specificity and hide keyboard focus entirely.
           transition: transitions.fast,
         }}
-        {...props}
       />
       {label && (
         <label

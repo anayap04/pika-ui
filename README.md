@@ -67,6 +67,14 @@ every one of those choices to the **AAA level of WCAG 2.2**: 7:1 text contrast,
 npm install @anayap10/pika-ui
 ```
 
+Import the library stylesheet once in your application entry point. It provides
+the theme tokens and global accessibility styles, including the keyboard focus
+indicator:
+
+```tsx
+import '@anayap10/pika-ui/style.css';
+```
+
 ### Local development (contributing to Pika UI)
 
 ```bash

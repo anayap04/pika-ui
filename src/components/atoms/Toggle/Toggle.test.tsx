@@ -26,8 +26,8 @@ describe('Toggle', () => {
 
   it('reflects the checked prop via aria-checked and fires onChange', async () => {
     const onChange = vi.fn();
-    render(<Toggle label="On" checked onChange={onChange} />);
-    const input = screen.getByRole('switch');
+    render(<Toggle label="On" aria-label="Conflicting name" checked onChange={onChange} />);
+    const input = screen.getByRole('switch', { name: 'On' });
     expect(input).toBeChecked();
     expect(input).toHaveAttribute('aria-checked', 'true');
     await userEvent.click(input);

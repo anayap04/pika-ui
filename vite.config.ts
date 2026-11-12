@@ -24,6 +24,7 @@ export default defineConfig({
         if (format === 'cjs') return 'index.cjs';
         return 'index.umd.js';
       },
+      cssFileName: 'style',
       formats: ['es', 'cjs']
     },
     rollupOptions: {

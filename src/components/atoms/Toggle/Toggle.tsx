@@ -1,7 +1,8 @@
 import { theme, spacing, accessibility, fontFamilies, fontWeights, transitions } from '../../../tokens';
 import React, { useId } from 'react';
 
-export interface ToggleProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {
+export interface ToggleProps
+  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'size' | 'role' | 'aria-checked'> {
   label?: string;
   size?: 'sm' | 'md';
 }
@@ -28,6 +29,8 @@ export const Toggle: React.FC<ToggleProps> = ({
   disabled,
   checked,
   style,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   ...props
 }) => {
   const generatedId = useId();
@@ -35,7 +38,7 @@ export const Toggle: React.FC<ToggleProps> = ({
   const sizeConfig = sizeStyles[size];
   const normalizedLabel = typeof label === 'string' ? label.trim() : '';
   const hasLabel = normalizedLabel.length > 0;
-  const accessibleLabel = hasLabel ? normalizedLabel : 'Toggle';
+  const accessibleLabel = hasLabel ? normalizedLabel : ariaLabel || 'Toggle';
 
   return (
     // A single <label> covers the track and the text so the input has exactly
@@ -61,12 +64,14 @@ export const Toggle: React.FC<ToggleProps> = ({
         }}
       >
         <input
+          {...props}
           id={toggleId}
           type="checkbox"
           disabled={disabled}
           checked={checked}
           role="switch"
           aria-label={accessibleLabel}
+          aria-labelledby={hasLabel ? undefined : ariaLabelledBy}
           aria-checked={checked}
           className="pk-toggle-input"
           style={{
@@ -76,7 +81,6 @@ export const Toggle: React.FC<ToggleProps> = ({
             height: 0,
             cursor: disabled ? 'not-allowed' : 'pointer',
           }}
-          {...props}
         />
         <span
           className="pk-toggle-track"
