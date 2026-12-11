@@ -2,7 +2,7 @@ import React from 'react';
 import { fontFamilies, fontSizes, fontWeights, letterSpacings, lineHeights, theme } from '../../../tokens';
 
 export interface HeadingProps extends React.HTMLAttributes<HTMLHeadingElement> {
-  level: 1 | 2 | 3 | 4;
+  level: 1 | 2 | 3 | 4 | 5 | 6;
   variant?: 'display' | 'subheading' | 'body';
   color?: 'foreground' | 'muted' | 'primary' | 'secondary' | 'accent' | 'destructive';
 }
@@ -12,6 +12,8 @@ const headingLevelMap = {
   2: 'h2' as const,
   3: 'h3' as const,
   4: 'h4' as const,
+  5: 'h5' as const,
+  6: 'h6' as const,
 };
 
 const fontSizeMap = {
@@ -19,6 +21,8 @@ const fontSizeMap = {
   2: fontSizes.xl,
   3: fontSizes.lg,
   4: fontSizes.md,
+  5: fontSizes.md,
+  6: fontSizes.md,
 };
 
 const variantFontFamilyMap = {

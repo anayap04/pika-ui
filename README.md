@@ -40,7 +40,7 @@ every one of those choices to the **AAA level of WCAG 2.2**: 7:1 text contrast,
 | Layer | Count | Components |
 | --- | --- | --- |
 | **Atoms** | 8 | Button · Card · Input · Typography (Heading / Paragraph / Text) · Badge · Checkbox · Radio · Toggle · Tags |
-| **Molecules** | 5 | FormField · RadioGroup · CheckboxGroup · ButtonGroup · CardSection |
+| **Molecules** | 7 | FormField · RadioGroup · CheckboxGroup · ButtonGroup · CardSection · Breadcrumb · Tabs |
 | **Organisms** | 6 | EventHero · CountdownPanel · VotePanel · ResultsPanel · ConfirmationPanel · QRBlock |
 
 ### Known gaps / tech debt
@@ -129,6 +129,23 @@ These run inside the `unit` project, so **CI fails on a structural a11y regressi
 colour-contrast rules do not run here — AAA contrast stays covered by
 `@storybook/addon-a11y` (`color-contrast-enhanced`) in the browser project.
 The matcher's type is declared in [src/test/sa11y.d.ts](src/test/sa11y.d.ts).
+
+### Navigation components
+
+`Heading` supports semantic levels 1–6. `ButtonGroup` groups actions under an
+accessible name. `Breadcrumb` takes ancestor links in `items` and the current
+page label in `current`. `Tabs` takes uniquely identified `items` and an
+`aria-label` or `aria-labelledby`; it automatically activates tabs on arrow,
+Home and End keys, skips disabled tabs, and keeps panels mounted while hidden.
+Use automatic activation only when panel content appears without noticeable delay.
+
+```tsx
+<Breadcrumb items={[{ label: 'Home', href: '/' }]} current="Games" />
+<Tabs aria-label="Game information" items={[
+  { id: 'rules', label: 'Rules', content: <p>Play fairly.</p> },
+  { id: 'scores', label: 'Scores', content: <p>See the standings.</p> },
+]} />
+```
 
 ### Coverage
 

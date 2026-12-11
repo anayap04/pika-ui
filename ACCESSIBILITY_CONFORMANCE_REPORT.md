@@ -3,13 +3,16 @@
 **Product:** Pika UI (`@anayap10/pika-ui`) — React component library
 **Report date:** 2026-09-16
 **Report version:** 1.0
-**Evaluated release:** v0.1.3, commit [`a77ffdc`](https://github.com/anayap04/pika-ui/commit/a77ffdc) and later
+**Evaluated release:** v0.1.3, commit [`a77ffdc`](https://github.com/anayap04/pika-ui/commit/a77ffdc)
 **Contact:** Paola Anaya
 
 This report follows the structure of the [ITI Voluntary Product Accessibility
 Template (VPAT®) 2.5 — WCAG Edition](https://www.itic.org/policy/accessibility/vpat),
 scoped to WCAG 2.2. It is not a certified VPAT filing — it is a self-assessment
 produced for this project.
+
+This is a historical assessment of the evaluated commit. Later changes,
+including Tabs and Breadcrumb, have not been evaluated for this report.
 
 ## Scope
 

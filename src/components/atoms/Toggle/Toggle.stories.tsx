@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Toggle } from './Toggle';
 import { theme } from '../../../tokens';
 
@@ -90,6 +91,38 @@ export const WithoutLabel: Story = {
     checked: false,
     // No visible <label>, so the switch still needs an accessible name.
     'aria-label': 'Enable notifications',
+  },
+};
+
+export const UncontrolledKeyboardAndReset: Story = {
+  args: { label: 'Sound' },
+  render: () => (
+    <form>
+      <Toggle label="Sound" defaultChecked />
+      <button type="reset">Reset</button>
+    </form>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole('switch', { name: 'Sound' });
+    const track = input.nextElementSibling;
+    const thumb = track?.firstElementChild;
+    if (!(track instanceof HTMLElement) || !(thumb instanceof HTMLElement)) {
+      throw new Error('Switch track or thumb is missing');
+    }
+    const checkedColor = getComputedStyle(track).backgroundColor;
+    const checkedPosition = thumb.getBoundingClientRect().left;
+    await userEvent.tab();
+    await expect(input).toHaveFocus();
+    await userEvent.keyboard(' ');
+    await expect(input).not.toBeChecked();
+    await waitFor(() => {
+      expect(getComputedStyle(track).backgroundColor).not.toBe(checkedColor);
+      expect(thumb.getBoundingClientRect().left).toBeLessThan(checkedPosition);
+    });
+    await userEvent.click(canvas.getByRole('button', { name: 'Reset' }));
+    await expect(input).toBeChecked();
+    await waitFor(() => expect(getComputedStyle(track).backgroundColor).toBe(checkedColor));
   },
 };
 
