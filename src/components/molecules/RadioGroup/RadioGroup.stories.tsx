@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { RadioGroup, type RadioGroupProps } from './RadioGroup';
-import { FormField } from '../FormField';
 import { useState } from 'react';
 
 const meta = {
@@ -12,6 +11,7 @@ const meta = {
   },
   args: {
     name: 'choice',
+    legend: 'Choose an option',
     options: [
       { value: 'option1', label: 'Option 1' },
       { value: 'option2', label: 'Option 2' },
@@ -26,15 +26,6 @@ type Story = StoryObj<typeof meta>;
 const ControlledRadioGroup = (props: RadioGroupProps) => {
   const [value, setValue] = useState<string>('');
   return <RadioGroup {...props} value={value} onChange={setValue} />;
-};
-
-const ControlledRadioGroupField = (props: RadioGroupProps) => {
-  const [value, setValue] = useState<string>('');
-  return (
-    <FormField label="Team">
-      <RadioGroup {...props} value={value} onChange={setValue} />
-    </FormField>
-  );
 };
 
 export const Default: Story = {
@@ -90,6 +81,7 @@ export const WithDisabled: Story = {
 export const VotingTeamSelection: Story = {
   args: {
     name: 'team',
+    legend: 'Choose a team',
     options: [
       { value: 'team-pink', label: '👰 Team: Pink' },
       { value: 'team-blue', label: '🤰 Team: Blue' },
@@ -101,18 +93,17 @@ export const VotingTeamSelection: Story = {
 export const TeamField: Story = {
   args: {
     name: 'team',
+    legend: 'Team',
     options: [
       { value: 'pink', label: 'Team Pink' },
       { value: 'blue', label: 'Team Blue' },
     ],
   },
-  render: (args) => (
-    <ControlledRadioGroupField {...args} />
-  ),
+  render: (args) => <ControlledRadioGroup {...args} />,
   parameters: {
     docs: {
       description: {
-        story: 'Controlled single selection with a visible FormField label; size changes the group gap, not the radio control.',
+        story: 'Controlled single selection with a fieldset legend; size changes the group gap, not the radio control.',
       },
     },
   },
@@ -121,6 +112,7 @@ export const TeamField: Story = {
 export const GenderGuessSelection: Story = {
   args: {
     name: 'guess',
+    legend: 'Make your guess',
     options: [
       { value: 'girl', label: '👧 Girl' },
       { value: 'boy', label: '👦 Boy' },
@@ -138,6 +130,7 @@ export const AllSizes: Story = {
         <h3>Small</h3>
         <ControlledRadioGroup
           name="size-sm"
+          legend="Small"
           size="sm"
           options={[
             { value: 'a', label: 'Small A' },
@@ -149,6 +142,7 @@ export const AllSizes: Story = {
         <h3>Medium</h3>
         <ControlledRadioGroup
           name="size-md"
+          legend="Medium"
           size="md"
           options={[
             { value: 'a', label: 'Medium A' },
@@ -160,6 +154,7 @@ export const AllSizes: Story = {
         <h3>Large</h3>
         <ControlledRadioGroup
           name="size-lg"
+          legend="Large"
           size="lg"
           options={[
             { value: 'a', label: 'Large A' },

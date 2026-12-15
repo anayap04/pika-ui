@@ -1,15 +1,18 @@
 # Accessibility Conformance Report
 
-**Product:** Pika UI (`@anayap04/pika-ui`) — React component library
+**Product:** Pika UI (`@anayap10/pika-ui`) — React component library
 **Report date:** 2026-09-16
 **Report version:** 1.0
-**Evaluated release:** v0.1.2, commit [`a77ffdc`](https://github.com/anayap04/pika-ui/commit/a77ffdc)
+**Evaluated release:** v0.1.3, commit [`a77ffdc`](https://github.com/anayap04/pika-ui/commit/a77ffdc)
 **Contact:** Paola Anaya
 
 This report follows the structure of the [ITI Voluntary Product Accessibility
 Template (VPAT®) 2.5 — WCAG Edition](https://www.itic.org/policy/accessibility/vpat),
 scoped to WCAG 2.2. It is not a certified VPAT filing — it is a self-assessment
 produced for this project.
+
+This is a historical assessment of the evaluated commit. Later changes,
+including Tabs and Breadcrumb, have not been evaluated for this report.
 
 ## Scope
 
@@ -43,6 +46,10 @@ CI enforces the first two rows on every push (`test: 'error'` in
 [README § Testing](README.md#testing)). As of this report: **499/499 tests
 passing, 0 open axe-core violations.**
 
+NPM consumers must import `@anayap10/pika-ui/style.css` for the shared token
+stylesheet and global rules, including the keyboard focus indicator. The
+published package exposes this stylesheet as a CSS subpath.
+
 ## Terms used
 
 | Term | Meaning |
@@ -64,7 +71,7 @@ passing, 0 open axe-core violations.**
 | 1.3.3 Sensory Characteristics | Supports | No instruction depends on shape, position or sound alone. |
 | 1.4.1 Use of Color | Supports | Checked/selected states pair color with a shape or position change (checkmark, radio dot, toggle-thumb position), never color alone. `CountdownPanel`'s urgency border color is supplementary — the numeric value itself is always readable regardless of color. |
 | 1.4.2 Audio Control | Not Applicable | No component plays audio. |
-| 2.1.1 Keyboard | Supports | All interactive components are native `<button>`/`<input>`/`<label>` elements; no custom keyboard-only traps. Inline `outline: none` on `Button`, `Input`, `Checkbox`, `Radio` was defeating the global focus-visible ring — **fixed this cycle**. |
+| 2.1.1 Keyboard | Supports | Interactive controls use native buttons and inputs, including the custom-styled checkbox, radio and switch; no pointer-only handlers or custom keyboard widgets are used. |
 | 2.1.2 No Keyboard Trap | Supports | No modal/dialog or custom focus-trap component is currently shipped. |
 | 2.1.4 Character Key Shortcuts | Not Applicable | No single-character keyboard shortcuts are implemented. |
 | 2.2.1 Timing Adjustable | Not Applicable | `CountdownPanel` displays a countdown but does not itself impose an interaction deadline or lock content when it reaches zero — timing behavior is entirely up to the consuming application. |
@@ -83,7 +90,7 @@ passing, 0 open axe-core violations.**
 | 3.2.2 On Input | Supports | `onChange` handlers update local/controlled state only; no unrequested navigation or context change. |
 | 3.3.1 Error Identification | Supports | `FormField`'s `error` prop renders `role="alert"` text and sets `aria-invalid` + `aria-describedby` on the control. |
 | 3.3.2 Labels or Instructions | Supports | `FormField` requires a `label`; `CountdownPanel`'s doc comment recommends always pairing the relative countdown with an absolute `caption` for a visitor who arrives late. |
-| 4.1.2 Name, Role, Value | Supports | Two duplicate-label defects (`Toggle`; `FormField` + `Checkbox`/`Radio`) found by axe-core's `form-field-multiple-labels` rule (18 flagged instances) — **fixed this cycle**, 0 remaining. |
+| 4.1.2 Name, Role, Value | Supports | Interactive controls retain native roles and values and use visible labels or caller-provided names. `ButtonGroup` requires `aria-label` or `aria-labelledby`; `RadioGroup` and `CheckboxGroup` require a `legend` or ARIA name. Choice controls receive unique IDs across repeated groups. Earlier duplicate-label defects (`Toggle`; `FormField` + `Checkbox`/`Radio`) were fixed. |
 
 *(4.1.1 Parsing is omitted — formally removed in WCAG 2.2.)*
 
@@ -100,7 +107,7 @@ passing, 0 open axe-core violations.**
 | 1.4.10 Reflow | Supports | Reviewed for hard-coded widths that would force 2D scrolling at 320px; layouts use `flex-wrap` and `minWidth: 0` on shrinkable containers (`VotePanel`, `CountdownPanel`, `ButtonGroup`, `EventHero`). No blocking min-widths found. |
 | 1.4.11 Non-text Contrast | Supports | Borders, switch tracks and focus rings are verified ≥3:1 in both themes ([`colors.css`](src/tokens/colors.css), [`index.ts`](src/tokens/index.ts) inline remarks). |
 | 1.4.12 Text Spacing | Not Evaluated | No automated coverage for user-stylesheet text-spacing overrides; not manually verified live. |
-| 1.4.13 Content on Hover or Focus | Not Applicable | No component currently ships a hover- or focus-triggered popover/tooltip. |
+| 1.4.13 Content on Hover or Focus | Not Applicable | No component reveals additional content on hover or focus; link hover styling changes color only. |
 | 2.4.5 Multiple Ways | Not Applicable — host application responsibility | Site-level navigation concern. |
 | 2.4.6 Headings and Labels | Supports | `Heading` requires an explicit `level` prop (no silent default that could skip a level); `FormField` requires `label`. |
 | 2.4.7 Focus Visible | Supports | `Button`, `Input`, `Checkbox`, `Radio`, `ConfirmationPanel`'s status heading, and `Toggle` (whose real `<input>` is visually 0×0) all had focus-ring defects — **fixed this cycle**, verified with real Tab-key navigation in Playwright. |

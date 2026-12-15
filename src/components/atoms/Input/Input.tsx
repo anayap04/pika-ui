@@ -1,7 +1,8 @@
 import { theme, spacing, fontFamilies, fontSizes, accessibility, transitions } from '../../../tokens';
 import React from 'react';
 
-export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
+export interface InputProps
+  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size' | 'role' | 'aria-checked'> {
   size?: 'sm' | 'md' | 'lg';
 }
 
@@ -26,6 +27,9 @@ const sizeStyles = {
 export const Input: React.FC<InputProps> = ({ size = 'md', disabled, style, ...props }) => {
   return (
     <input
+      {...props}
+      role={undefined}
+      aria-checked={undefined}
       disabled={disabled}
       style={{
         fontFamily: fontFamilies.body,
@@ -42,7 +46,6 @@ export const Input: React.FC<InputProps> = ({ size = 'md', disabled, style, ...p
         ...sizeStyles[size],
         ...style,
       }}
-      {...props}
     />
   );
 };

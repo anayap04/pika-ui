@@ -65,7 +65,10 @@ jobs:
 
   storybook-tests:
     name: Storybook Interaction & A11y Tests
-    runs-on: ubuntu-latest
+    # Pinned: `playwright install --with-deps` only knows the distros that existed
+    # when that Playwright version shipped. ubuntu-latest moved to 26.04, which
+    # Playwright 1.57 can't install system deps for. Bump together with Playwright.
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout code

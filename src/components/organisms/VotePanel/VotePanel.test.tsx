@@ -92,4 +92,18 @@ describe('VotePanel', () => {
     form.dispatchEvent(event);
     expect(event.defaultPrevented).toBe(true);
   });
+
+  it('prevents native submission and still calls a supplied submit handler', () => {
+    const onSubmit = vi.fn();
+    const { container } = render(
+      <VotePanel options={options} onVote={() => {}} onSubmit={onSubmit} name="Danna" />,
+    );
+    const form = container.querySelector('form') as HTMLFormElement;
+    const event = new Event('submit', { bubbles: true, cancelable: true });
+
+    form.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(true);
+    expect(onSubmit).toHaveBeenCalledOnce();
+  });
 });

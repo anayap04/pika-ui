@@ -1,5 +1,5 @@
-import React, { useId } from 'react';
-import { ChoiceGroup } from '../ChoiceGroup';
+import React from 'react';
+import { ChoiceGroup, type ChoiceGroupLabelProps } from '../ChoiceGroup';
 import { theme } from '../../../tokens';
 
 export interface RadioOption {
@@ -8,15 +8,19 @@ export interface RadioOption {
   disabled?: boolean;
 }
 
-export interface RadioGroupProps extends Omit<React.FieldsetHTMLAttributes<HTMLFieldSetElement>, 'onChange'> {
+type RadioGroupBaseProps = Omit<
+  React.FieldsetHTMLAttributes<HTMLFieldSetElement>,
+  'onChange' | 'aria-label' | 'aria-labelledby' | 'role'
+> & {
   name: string;
   options: RadioOption[];
   value?: string;
   onChange?: (value: string) => void;
   orientation?: 'vertical' | 'horizontal';
   size?: 'sm' | 'md' | 'lg';
-  legend?: string;
-}
+};
+
+export type RadioGroupProps = RadioGroupBaseProps & ChoiceGroupLabelProps;
 
 export const RadioGroup: React.FC<RadioGroupProps> = ({
   name,
@@ -29,8 +33,6 @@ export const RadioGroup: React.FC<RadioGroupProps> = ({
   style,
   ...props
 }) => {
-  const generatedId = useId();
-
   return (
     <ChoiceGroup
       options={options}
@@ -42,7 +44,7 @@ export const RadioGroup: React.FC<RadioGroupProps> = ({
       renderInput={(option, optionId) => (
         <input
           type="radio"
-          id={optionId || `${generatedId}-${option.value}`}
+          id={optionId}
           name={name}
           value={option.value}
           checked={value === option.value}

@@ -5,42 +5,42 @@ import { ButtonGroup } from './ButtonGroup';
 describe('ButtonGroup', () => {
   it('renders children inside a role="group" container', () => {
     render(
-      <ButtonGroup>
+      <ButtonGroup aria-label="Actions">
         <button>One</button>
         <button>Two</button>
       </ButtonGroup>,
     );
-    const group = screen.getByRole('group');
+    const group = screen.getByRole('group', { name: 'Actions' });
     expect(group).toContainElement(screen.getByText('One'));
     expect(group).toContainElement(screen.getByText('Two'));
   });
 
   it('defaults to a horizontal row that wraps', () => {
     render(
-      <ButtonGroup>
+      <ButtonGroup aria-label="Actions">
         <button>A</button>
       </ButtonGroup>,
     );
-    expect(screen.getByRole('group')).toHaveStyle({ flexDirection: 'row', flexWrap: 'wrap' });
+    expect(screen.getByRole('group', { name: 'Actions' })).toHaveStyle({ flexDirection: 'row', flexWrap: 'wrap' });
   });
 
   it('defaults to the tightest gap that clears button pixel shadows', () => {
     render(
-      <ButtonGroup>
+      <ButtonGroup aria-label="Actions">
         <button>One</button>
         <button>Two</button>
       </ButtonGroup>,
     );
-    expect(screen.getByRole('group')).toHaveStyle({ gap: '8px' });
+    expect(screen.getByRole('group', { name: 'Actions' })).toHaveStyle({ gap: '8px' });
   });
 
   it('switches to a non-wrapping column when vertical', () => {
     render(
-      <ButtonGroup orientation="vertical">
+      <ButtonGroup aria-label="Actions" orientation="vertical">
         <button>A</button>
       </ButtonGroup>,
     );
-    expect(screen.getByRole('group')).toHaveStyle({ flexDirection: 'column', flexWrap: 'nowrap' });
+    expect(screen.getByRole('group', { name: 'Actions' })).toHaveStyle({ flexDirection: 'column', flexWrap: 'nowrap' });
   });
 
   it.each([
@@ -51,19 +51,19 @@ describe('ButtonGroup', () => {
     ['xl', '32px'],
   ] as const)('applies the %s gap', (gap, value) => {
     render(
-      <ButtonGroup gap={gap}>
+      <ButtonGroup aria-label="Actions" gap={gap}>
         <button>A</button>
       </ButtonGroup>,
     );
-    expect(screen.getByRole('group')).toHaveStyle({ gap: value });
+    expect(screen.getByRole('group', { name: 'Actions' })).toHaveStyle({ gap: value });
   });
 
   it('merges caller style overrides', () => {
     render(
-      <ButtonGroup style={{ marginTop: '12px' }}>
+      <ButtonGroup aria-label="Actions" style={{ marginTop: '12px' }}>
         <button>A</button>
       </ButtonGroup>,
     );
-    expect(screen.getByRole('group')).toHaveStyle({ marginTop: '12px' });
+    expect(screen.getByRole('group', { name: 'Actions' })).toHaveStyle({ marginTop: '12px' });
   });
 });

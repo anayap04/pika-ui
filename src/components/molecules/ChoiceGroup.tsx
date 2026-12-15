@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { theme, spacing, fontFamilies } from '../../tokens';
 
 export interface ChoiceGroupOption {
@@ -10,8 +10,13 @@ export interface ChoiceGroupOption {
 export type ChoiceGroupOrientation = 'vertical' | 'horizontal';
 export type ChoiceGroupSize = 'sm' | 'md' | 'lg';
 
+export type ChoiceGroupLabelProps =
+  | { legend: string; 'aria-label'?: string; 'aria-labelledby'?: string }
+  | { legend?: never; 'aria-label': string; 'aria-labelledby'?: never }
+  | { legend?: never; 'aria-label'?: never; 'aria-labelledby': string };
+
 export interface ChoiceGroupProps<T extends ChoiceGroupOption>
-  extends Omit<React.FieldsetHTMLAttributes<HTMLFieldSetElement>, 'onChange'> {
+  extends Omit<React.FieldsetHTMLAttributes<HTMLFieldSetElement>, 'onChange' | 'role'> {
   options: T[];
   orientation?: ChoiceGroupOrientation;
   size?: ChoiceGroupSize;
@@ -34,8 +39,12 @@ export const ChoiceGroup = <T extends ChoiceGroupOption>({
   renderInput,
   ...props
 }: ChoiceGroupProps<T>) => {
+  const groupId = useId();
+
   return (
     <fieldset
+      {...props}
+      role={undefined}
       style={{
         display: 'flex',
         flexDirection: orientation === 'vertical' ? 'column' : 'row',
@@ -46,7 +55,6 @@ export const ChoiceGroup = <T extends ChoiceGroupOption>({
         minWidth: 0,
         ...style,
       }}
-      {...props}
     >
       {legend && (
         <legend
@@ -60,8 +68,8 @@ export const ChoiceGroup = <T extends ChoiceGroupOption>({
           {legend}
         </legend>
       )}
-      {options.map((option) => {
-        const optionId = `${option.value}-option`;
+      {options.map((option, index) => {
+        const optionId = `${groupId}-${index}`;
         return (
           <label
             key={option.value}

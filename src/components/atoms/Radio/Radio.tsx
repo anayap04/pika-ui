@@ -1,7 +1,8 @@
 import { theme, spacing, accessibility, fontFamilies, fontWeights, transitions } from '../../../tokens';
 import React, { useId } from 'react';
 
-export interface RadioProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {
+export interface RadioProps
+  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'size' | 'role' | 'aria-checked'> {
   label?: string;
   size?: 'sm' | 'md' | 'lg';
 }
@@ -63,8 +64,11 @@ export const Radio: React.FC<RadioProps> = ({
         }}
       >
         <input
+          {...props}
           id={radioId}
           type="radio"
+          role="radio"
+          aria-checked={undefined}
           disabled={disabled}
           className={['pk-radio', className].filter(Boolean).join(' ')}
           style={{
@@ -82,7 +86,6 @@ export const Radio: React.FC<RadioProps> = ({
             // ring (base.css) on specificity and hide keyboard focus entirely.
             transition: transitions.fast,
           }}
-          {...props}
         />
         <span
           aria-hidden="true"

@@ -10,6 +10,8 @@ describe('Heading', () => {
     [2, 'h2'],
     [3, 'h3'],
     [4, 'h4'],
+    [5, 'h5'],
+    [6, 'h6'],
   ] as const)('renders level %s as <%s>', (level, tag) => {
     render(<Heading level={level}>Title {level}</Heading>);
     expect(screen.getByText(`Title ${level}`).tagName.toLowerCase()).toBe(tag);
