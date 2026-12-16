@@ -1,5 +1,5 @@
-import React, { useId } from 'react';
-import { ChoiceGroup } from '../ChoiceGroup';
+import React from 'react';
+import { ChoiceGroup, type ChoiceGroupLabelProps } from '../ChoiceGroup';
 import { theme } from '../../../tokens';
 
 export interface CheckboxOption {
@@ -8,14 +8,18 @@ export interface CheckboxOption {
   disabled?: boolean;
 }
 
-export interface CheckboxGroupProps extends Omit<React.FieldsetHTMLAttributes<HTMLFieldSetElement>, 'onChange'> {
+type CheckboxGroupBaseProps = Omit<
+  React.FieldsetHTMLAttributes<HTMLFieldSetElement>,
+  'onChange' | 'aria-label' | 'aria-labelledby' | 'role'
+> & {
   options: CheckboxOption[];
   values?: string[];
   onChange?: (values: string[]) => void;
   orientation?: 'vertical' | 'horizontal';
   size?: 'sm' | 'md' | 'lg';
-  legend?: string;
-}
+};
+
+export type CheckboxGroupProps = CheckboxGroupBaseProps & ChoiceGroupLabelProps;
 
 export const CheckboxGroup: React.FC<CheckboxGroupProps> = ({
   options,
@@ -27,8 +31,6 @@ export const CheckboxGroup: React.FC<CheckboxGroupProps> = ({
   style,
   ...props
 }) => {
-  const generatedId = useId();
-
   const handleChange = (optionValue: string, checked: boolean) => {
     const newValues = checked
       ? [...values, optionValue]
@@ -47,7 +49,7 @@ export const CheckboxGroup: React.FC<CheckboxGroupProps> = ({
       renderInput={(option, optionId) => (
         <input
           type="checkbox"
-          id={optionId || `${generatedId}-${option.value}`}
+          id={optionId}
           value={option.value}
           checked={values.includes(option.value)}
           onChange={(e) => handleChange(option.value, e.target.checked)}

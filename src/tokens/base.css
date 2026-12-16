@@ -74,8 +74,16 @@ input::placeholder, textarea::placeholder { color: var(--pk-placeholder); opacit
   scroll-margin-block: 80px;
 }
 
-/* Toggle's real <input> is visually hidden (0x0, opacity 0) so its own
-   focus-visible ring is invisible; move it onto the visible track instead. */
+/* Keep the visible track in sync with the native input, including form reset. */
+.pk-toggle-input:checked + .pk-toggle-track {
+  background-color: var(--pk-primary-strong) !important;
+}
+.pk-toggle-input:checked + .pk-toggle-track .pk-toggle-thumb {
+  left: auto !important;
+  right: 2px;
+}
+
+/* The transparent switch input needs its focus ring on the visible track. */
 .pk-toggle-input:focus-visible {
   outline: none;
 }

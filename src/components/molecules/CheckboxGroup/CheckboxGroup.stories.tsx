@@ -10,6 +10,7 @@ const meta = {
     layout: 'padded',
   },
   args: {
+    legend: 'Choose applicable options',
     options: [
       { value: 'option1', label: 'Option 1' },
       { value: 'option2', label: 'Option 2' },
@@ -78,6 +79,7 @@ export const WithDisabled: Story = {
 
 export const GiftSelections: Story = {
   args: {
+    legend: 'Choose a gift',
     options: [
       { value: 'stroller', label: '🛒 Stroller' },
       { value: 'crib', label: '🛏️ Crib' },
@@ -90,6 +92,7 @@ export const GiftSelections: Story = {
 
 export const ActivityChoices: Story = {
   args: {
+    legend: 'Choose activities',
     options: [
       { value: 'games', label: '🎮 Games' },
       { value: 'prizes', label: '🎁 Prizes' },
@@ -102,6 +105,7 @@ export const ActivityChoices: Story = {
 
 export const PreferenceSelection: Story = {
   args: {
+    legend: 'Choose notification preferences',
     options: [
       { value: 'email', label: 'Email notifications' },
       { value: 'sms', label: 'Text message updates' },
@@ -113,6 +117,7 @@ export const PreferenceSelection: Story = {
 
 export const Perks: Story = {
   args: {
+    legend: 'Choose perks',
     values: [],
     options: [
       { value: 'sfx', label: 'Sound effects' },
@@ -136,6 +141,7 @@ export const AllSizes: Story = {
       <div>
         <h3>Small</h3>
         <ControlledCheckboxGroup
+          legend="Small choices"
           size="sm"
           options={[
             { value: 'a', label: 'Small A' },
@@ -146,6 +152,7 @@ export const AllSizes: Story = {
       <div>
         <h3>Medium</h3>
         <ControlledCheckboxGroup
+          legend="Medium choices"
           size="md"
           options={[
             { value: 'a', label: 'Medium A' },
@@ -156,6 +163,7 @@ export const AllSizes: Story = {
       <div>
         <h3>Large</h3>
         <ControlledCheckboxGroup
+          legend="Large choices"
           size="lg"
           options={[
             { value: 'a', label: 'Large A' },

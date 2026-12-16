@@ -5,7 +5,11 @@ import { Heading, Text } from '../../atoms/Typography';
 
 export type CountdownUnit = 'd' | 'h' | 'm' | 's';
 
-export interface CountdownPanelProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> {
+export interface CountdownPanelProps
+  extends Omit<
+    React.HTMLAttributes<HTMLDivElement>,
+    'children' | 'role' | 'aria-label' | 'aria-labelledby' | 'aria-live' | 'aria-atomic'
+  > {
   /** Required. ISO strings are parsed in the visitor's zone. */
   target: Date | string;
   /** Two or three words; it is set in VT323. */
@@ -81,6 +85,7 @@ export const CountdownPanel: React.FC<CountdownPanelProps> = ({
 
   return (
     <Card
+      {...props}
       variant="elevated"
       role="group"
       aria-labelledby={labelId}
@@ -96,7 +101,6 @@ export const CountdownPanel: React.FC<CountdownPanelProps> = ({
         textAlign: 'center',
         ...style,
       }}
-      {...props}
     >
       <Text id={labelId} variant="subheading" size="lg" color="primary" style={{ letterSpacing: '0.12em' }}>
         {label}

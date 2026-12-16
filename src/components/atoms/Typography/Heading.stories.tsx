@@ -8,7 +8,7 @@ const meta = {
     layout: 'centered',
     docs: {
       description: {
-        component: 'Heading component with semantic HTML levels (h1-h4) and typography variants (display, subheading, body).',
+        component: 'Heading component with semantic HTML levels (h1-h6) and typography variants (display, subheading, body).',
       },
     },
   },
@@ -16,8 +16,8 @@ const meta = {
   argTypes: {
     level: {
       control: { type: 'select' },
-      options: [1, 2, 3, 4],
-      description: 'HTML heading level (h1-h4) — determines font size and semantic meaning',
+      options: [1, 2, 3, 4, 5, 6],
+      description: 'HTML heading level (h1-h6) — determines font size and semantic meaning',
     },
     variant: {
       control: { type: 'select' },

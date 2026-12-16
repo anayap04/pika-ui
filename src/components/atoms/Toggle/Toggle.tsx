@@ -1,7 +1,8 @@
 import { theme, spacing, accessibility, fontFamilies, fontWeights, transitions } from '../../../tokens';
 import React, { useId } from 'react';
 
-export interface ToggleProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {
+export interface ToggleProps
+  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'size' | 'role' | 'aria-checked'> {
   label?: string;
   size?: 'sm' | 'md';
 }
@@ -28,6 +29,8 @@ export const Toggle: React.FC<ToggleProps> = ({
   disabled,
   checked,
   style,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   ...props
 }) => {
   const generatedId = useId();
@@ -35,15 +38,11 @@ export const Toggle: React.FC<ToggleProps> = ({
   const sizeConfig = sizeStyles[size];
   const normalizedLabel = typeof label === 'string' ? label.trim() : '';
   const hasLabel = normalizedLabel.length > 0;
-  const accessibleLabel = hasLabel ? normalizedLabel : 'Toggle';
+  const Wrapper = hasLabel ? 'label' : 'div';
 
   return (
-    // A single <label> covers the track and the text so the input has exactly
-    // one associated label (two `htmlFor` labels on one field, one for the
-    // track and one for the text, made screen readers announce inconsistently
-    // or double up — axe's `form-field-multiple-labels` catches this).
-    <label
-      htmlFor={toggleId}
+    <Wrapper
+      {...(hasLabel ? { htmlFor: toggleId } : {})}
       style={{
         display: 'flex',
         alignItems: 'center',
@@ -61,22 +60,26 @@ export const Toggle: React.FC<ToggleProps> = ({
         }}
       >
         <input
+          {...props}
           id={toggleId}
           type="checkbox"
           disabled={disabled}
           checked={checked}
           role="switch"
-          aria-label={accessibleLabel}
+          aria-label={hasLabel ? normalizedLabel : ariaLabel}
+          aria-labelledby={hasLabel ? undefined : ariaLabelledBy}
           aria-checked={checked}
           className="pk-toggle-input"
           style={{
             position: 'absolute',
             opacity: 0,
-            width: 0,
-            height: 0,
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            margin: 0,
+            zIndex: 1,
             cursor: disabled ? 'not-allowed' : 'pointer',
           }}
-          {...props}
         />
         <span
           className="pk-toggle-track"
@@ -85,7 +88,7 @@ export const Toggle: React.FC<ToggleProps> = ({
             display: 'inline-block',
             width: sizeConfig.width,
             height: sizeConfig.height,
-            backgroundColor: checked ? theme.primaryStrong : theme.switchBackground,
+            backgroundColor: theme.switchBackground,
             border: `2px solid ${theme.border}`,
             // Documented radius exception: a square switch reads as a checkbox.
             borderRadius: '12px',
@@ -94,10 +97,11 @@ export const Toggle: React.FC<ToggleProps> = ({
           }}
         >
           <span
+            className="pk-toggle-thumb"
             style={{
               position: 'absolute',
               top: '2px',
-              left: checked ? `calc(${sizeConfig.width} - ${sizeConfig.toggleWidth} - 2px)` : '2px',
+              left: '2px',
               width: sizeConfig.toggleWidth,
               height: sizeConfig.toggleHeight,
               display: 'block',
@@ -123,6 +127,6 @@ export const Toggle: React.FC<ToggleProps> = ({
           {normalizedLabel}
         </span>
       )}
-    </label>
+    </Wrapper>
   );
 };

@@ -10,7 +10,7 @@ import {
 } from '../../../tokens';
 import React from 'react';
 
-export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'role'> {
   variant?: 'primary' | 'secondary' | 'accent' | 'destructive';
   size?: 'sm' | 'md' | 'lg';
 }
@@ -76,6 +76,8 @@ export const Button: React.FC<ButtonProps> = ({
 }) => {
   return (
     <button
+      {...props}
+      role="button"
       disabled={disabled}
       style={{
         fontFamily: fontFamilies.display,
@@ -95,7 +97,6 @@ export const Button: React.FC<ButtonProps> = ({
         ...variantStyles[variant],
         ...style,
       }}
-      {...props}
     />
   );
 };

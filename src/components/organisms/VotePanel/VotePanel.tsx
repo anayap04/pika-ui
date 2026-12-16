@@ -13,7 +13,8 @@ export interface VotePanelOption {
   variant: 'primary' | 'secondary';
 }
 
-export interface VotePanelProps extends Omit<React.HTMLAttributes<HTMLFormElement>, 'onChange' | 'title'> {
+export interface VotePanelProps
+  extends Omit<React.HTMLAttributes<HTMLFormElement>, 'onChange' | 'title' | 'role' | 'aria-labelledby'> {
   /** Exactly two. Three or more belongs to a `RadioGroup`, not this. */
   options: VotePanelOption[];
   /** Controlled name value. Uncontrolled (internal state) when omitted. */
@@ -37,6 +38,7 @@ export const VotePanel: React.FC<VotePanelProps> = ({
   name,
   onNameChange,
   onVote,
+  onSubmit: onFormSubmit,
   requireName = true,
   error,
   pending = false,
@@ -73,10 +75,14 @@ export const VotePanel: React.FC<VotePanelProps> = ({
   return (
     <Card variant="elevated" padding="lg" style={{ maxWidth: '520px', ...style }}>
       <form
-        aria-labelledby={titleId}
-        onSubmit={(e) => e.preventDefault()}
-        style={{ display: 'flex', flexDirection: 'column', gap: spacing.md }}
         {...props}
+        role={undefined}
+        aria-labelledby={titleId}
+        onSubmit={(event) => {
+          event.preventDefault();
+          onFormSubmit?.(event);
+        }}
+        style={{ display: 'flex', flexDirection: 'column', gap: spacing.md }}
       >
         <Heading id={titleId} level={3}>
           {title}
@@ -96,7 +102,7 @@ export const VotePanel: React.FC<VotePanelProps> = ({
           />
         </FormField>
 
-        <ButtonGroup orientation="horizontal" style={{ gap: 0, flexWrap: 'wrap' }}>
+        <ButtonGroup aria-label="Voting choices" orientation="horizontal" style={{ gap: 0, flexWrap: 'wrap' }}>
           {options.map((option, index) => (
             <Button
               key={option.id}

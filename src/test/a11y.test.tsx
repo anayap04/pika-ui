@@ -27,6 +27,8 @@ import { CardSection } from '../components/molecules/CardSection';
 import { CheckboxGroup } from '../components/molecules/CheckboxGroup';
 import { FormField } from '../components/molecules/FormField';
 import { RadioGroup } from '../components/molecules/RadioGroup';
+import { Breadcrumb } from '../components/molecules/Breadcrumb';
+import { Tabs } from '../components/molecules/Tabs';
 
 import { ConfirmationPanel } from '../components/organisms/ConfirmationPanel';
 import { CountdownPanel } from '../components/organisms/CountdownPanel';
@@ -105,6 +107,7 @@ describe('atoms — accessibility', () => {
       <>
         <Toggle label="Dark mode" />
         <Toggle aria-label="Sound" checked readOnly />
+        <FormField label="Notifications"><Toggle /></FormField>
       </>,
     );
   });
@@ -131,6 +134,17 @@ describe('atoms — accessibility', () => {
 });
 
 describe('molecules — accessibility', () => {
+  it('Breadcrumb — navigation and current page', async () => {
+    await expectAccessible(<Breadcrumb items={[{ label: 'Home', href: '/' }]} current="Games" />);
+  });
+
+  it('Tabs — named tabs and panels', async () => {
+    await expectAccessible(<Tabs aria-label="Game information" items={[
+      { id: 'overview', label: 'Overview', content: 'Welcome' },
+      { id: 'rules', label: 'Rules', content: 'Play fairly' },
+    ]} />);
+  });
+
   it('ButtonGroup — grouped actions', async () => {
     await expectAccessible(
       <ButtonGroup aria-label="Vote">
